@@ -1,0 +1,28 @@
+{
+  "name": "geminibridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Headless Gemini subagent for Claude Code (MCP). Reuses the signed-in Gemini desktop app's Google session (cookies) to talk to gemini.google.com — no API key.",
+  "type": "module",
+  "bin": {
+    "gembridge": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "smoke": "node dist/scripts/smoke.js",
+    "test": "node --test dist/test/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "comments": {
+    "sqlite": "Reading the Chromium Cookies DB: prefer Node 22+ built-in node:sqlite (experimental) or add better-sqlite3 during Phase 2.",
+    "dpapi": "Windows DPAPI unwrap of the Local State key: call PowerShell Unprotect, or add a native helper (e.g. win-dpapi) in Phase 2."
+  }
+}

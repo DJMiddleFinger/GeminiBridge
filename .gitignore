@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+# captured fixtures may contain session tokens — keep raw captures out of git
+docs/fixtures/raw/
+*.cookies.json
