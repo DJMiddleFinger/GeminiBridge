@@ -58,7 +58,7 @@ function runSegment(job: Job, exec: () => Promise<void>): void {
   })();
 }
 
-const server = new McpServer({ name: "gembridge", version: "0.1.0" });
+const server = new McpServer({ name: "gembridge", version: "0.2.0" });
 
 server.registerTool(
   "gemini_ask",

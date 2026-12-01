@@ -1,6 +1,6 @@
 {
   "name": "geminibridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Headless Gemini subagent for Claude Code (MCP). Reuses the signed-in Gemini desktop app's Google session (cookies) to talk to gemini.google.com — no API key.",
   "type": "module",
