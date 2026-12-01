@@ -2,7 +2,7 @@
 
 GemBridge exposes Google Gemini as an MCP server over stdio with one read-only prompt tool and four scratch-workspace agent tools.
 
-> **Model:** GemBridge defaults to **Gemini 4 Neon ("Deeper analysis") with Medium reasoning**, using a selector header captured from the Gemini desktop app. Tune the thinking level with `GEMBRIDGE_THINKING=0|1|2` (Low/Medium/High; higher is deeper but much slower). Set `GEMBRIDGE_NO_MODEL_HEADER=1` to inherit the app's selected model instead, or `GEMBRIDGE_MODEL_HEADER='<raw value>'` to force another. See `docs/protocol.md`.
+> **Model:** since 2026-12-01 GemBridge sends no model header by default (Gemini web refuses headless model picks), so the account's default model answers, inside the "GemBridge" Gem. `GEMBRIDGE_NEON=1` (+ `GEMBRIDGE_THINKING=0|1|2`) or `GEMBRIDGE_MODEL_HEADER='<raw value>'` opt back in to a pick. `GEMBRIDGE_NO_GEM=1` skips the Gem. See README.md.
 
 ## Agent autonomy & callbacks
 

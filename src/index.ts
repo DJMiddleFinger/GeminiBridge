@@ -21,6 +21,10 @@ const GEMINI_PREAMBLE =
   "if asked for a single word, a number, JSON, or code, return ONLY that — no preamble, no " +
   "explanation, no pleasantries, and no markdown code fences unless they were requested. Do not ask " +
   "clarifying questions; if something is ambiguous, make a sensible assumption and answer directly.]\n\n";
+// Repeated at the END too: on long prompts (pasted files) the opening instruction gets lost and
+// Gemini drifts back to chat style. The last thing it reads wins.
+const GEMINI_CLOSER =
+  "\n\n[End of Claude's request. Reply now in exactly the format it asked for, and nothing else.]";
 
 interface Job {
   id: string;
@@ -70,7 +74,7 @@ server.registerTool(
   },
   async ({ prompt, model }) => {
     try {
-      const reply = await client.ask(GEMINI_PREAMBLE + prompt, undefined, model);
+      const reply = await client.ask(GEMINI_PREAMBLE + prompt + GEMINI_CLOSER, undefined, model);
       return text(reply.text);
     } catch (e: any) {
       return text(`Error: ${e?.message ?? String(e)}`);

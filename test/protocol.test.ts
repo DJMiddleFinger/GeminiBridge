@@ -16,6 +16,14 @@ test("buildFReq: continuation carries conversation ids", () => {
   assert.deepEqual(inner, [["again"], null, ["c_1", "r_1", "rc_1"]]);
 });
 
+test("buildFReq: Gem id goes in slot 19; no Gem keeps the short array", () => {
+  const inner = JSON.parse(JSON.parse(buildFReq("hi", undefined, "6524b2ed55e3"))[1]);
+  assert.equal(inner.length, 20);
+  assert.equal(inner[19], "6524b2ed55e3");
+  assert.deepEqual(inner[0], ["hi"]);
+  assert.equal(JSON.parse(JSON.parse(buildFReq("hi"))[1]).length, 3);
+});
+
 test("parseStreamGenerate: extracts text + conversation ids", () => {
   const body: any[] = [];
   body[1] = ["c_abc", "r_def"];
